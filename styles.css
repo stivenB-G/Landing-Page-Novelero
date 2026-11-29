@@ -115,6 +115,28 @@
             pointer-events: none;
         }
 
+        .card-character--mobile {
+            display: none;
+        }
+
+        @media (max-width: 800px) {
+            .features {
+                margin-top: 190px;
+            }
+
+            .card--mobile-character {
+                position: relative;
+            }
+
+            .card-character--mobile {
+                display: block;
+            }
+
+            .card--reading > .card-character {
+                display: none;
+            }
+        }
+
         .feature-icon {
             width: 100px;
             height: 100px;
