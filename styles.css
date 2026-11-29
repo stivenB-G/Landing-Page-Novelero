@@ -84,7 +84,7 @@
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
             max-width: 1000px;
-            margin: 40px auto;
+            margin: 140px auto 40px;
             padding: 0 20px;
         }
 
@@ -97,6 +97,22 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        .card--reading {
+            position: relative;
+            padding-top: 25px;
+        }
+
+        .card-character {
+            position: absolute;
+            top: -190px;
+            left: 50%;
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            transform: translateX(-50%);
+            pointer-events: none;
         }
 
         .feature-icon {
@@ -317,6 +333,12 @@ header {
     font-size: 0.95rem;
     outline: none;
     transition: border-color 0.2s ease;
+}
+
+.form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    resize: vertical;
 }
 
 .form-group input:focus,
