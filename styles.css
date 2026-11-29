@@ -100,19 +100,17 @@
         }
 
         .feature-icon {
-            width: 64px;
-            height: 64px;
+            width: 100px;
+            height: 100px;
             margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(162,197,255,0.15), rgba(108,92,231,0.15));
+            flex-shrink: 0;
         }
 
-        .feature-icon svg {
-            width: 32px;
-            height: 32px;
+        .feature-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .card h3 {
@@ -194,7 +192,7 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 20px;
-            padding: 15px;
+            padding: 10px;
             flex: 0 0 280px;
             text-align: center;
             transition: transform 0.3s ease;
@@ -213,8 +211,9 @@
 
         .screenshot-card p {
             margin-top: 15px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #c5cedd;
         }
 
         /* Ocultar botones en pantallas pequeñas */
