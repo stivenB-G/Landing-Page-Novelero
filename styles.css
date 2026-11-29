@@ -162,6 +162,83 @@
             font-size: 0.95rem;
         }
 
+        .social-section {
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .social-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 150px;
+            padding: 12px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-weight: 600;
+            transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .social-link:nth-child(1):hover {
+            color: #e1306c;
+            background-color: rgba(225, 48, 108, 0.12);
+            border-color: #e1306c;
+            box-shadow: 0 8px 20px rgba(225, 48, 108, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .social-link:nth-child(2):hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .social-link:nth-child(3):hover {
+            color: #1877f2;
+            background-color: rgba(24, 119, 242, 0.12);
+            border-color: #1877f2;
+            box-shadow: 0 8px 20px rgba(24, 119, 242, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .social-link svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+        }
+
+        .social-link .social-icon-fill {
+            fill: currentColor;
+            stroke: none;
+        }
+
+        .social-link .social-icon-dot {
+            fill: currentColor;
+            stroke: none;
+        }
+
         footer {
             max-width: 1000px;
             margin: 60px auto 0;
