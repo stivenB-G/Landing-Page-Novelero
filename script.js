@@ -53,6 +53,59 @@ window.onclick = function(event) {
 // --- CARRUSEL INFINITO DE CAPTURAS DE PANTALLA ---
 
 document.addEventListener('DOMContentLoaded', function () {
+    const downloadButton = document.getElementById('download');
+    const downloadModal = document.getElementById('downloadModal');
+
+    if (downloadButton && downloadModal) {
+        const cancelButtons = downloadModal.querySelectorAll('[data-close-download-modal]');
+        const confirmDownload = downloadModal.querySelector('.btn-download-confirm');
+        let previousBodyOverflow = '';
+
+        function closeDownloadModal() {
+            downloadModal.classList.remove('active');
+            downloadModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = previousBodyOverflow;
+            downloadButton.focus();
+        }
+
+        downloadButton.addEventListener('click', function (event) {
+            event.preventDefault();
+            previousBodyOverflow = document.body.style.overflow;
+            downloadModal.classList.add('active');
+            downloadModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            cancelButtons[0].focus();
+        });
+
+        cancelButtons.forEach(button => button.addEventListener('click', closeDownloadModal));
+        confirmDownload.addEventListener('click', closeDownloadModal);
+
+        downloadModal.addEventListener('click', function (event) {
+            if (event.target === downloadModal) closeDownloadModal();
+        });
+
+        downloadModal.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeDownloadModal();
+                return;
+            }
+
+            if (event.key === 'Tab') {
+                const focusableElements = downloadModal.querySelectorAll('button:not([disabled]), a[href]');
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (event.shiftKey && document.activeElement === firstElement) {
+                    event.preventDefault();
+                    lastElement.focus();
+                } else if (!event.shiftKey && document.activeElement === lastElement) {
+                    event.preventDefault();
+                    firstElement.focus();
+                }
+            }
+        });
+    }
+
     const track = document.querySelector('.carousel-track');
     const viewport = document.querySelector('.carousel-viewport');
 

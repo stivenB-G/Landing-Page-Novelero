@@ -26,7 +26,7 @@
     <section class="hero">
         <h1>Aplicación preferida para leer historias</h1>
         <p>Descubre historias, conecta con la comunidad y gestiona tu biblioteca personal desde un solo lugar.</p>
-        <a href=" " id="download" class="btn-download">Descargar APK</a>
+        <a href="downloads/Novelero.apk" id="download" class="btn-download">Descargar APK</a>
         <br>
         <p class="dev-notice">
             <span class="notice-badge">BETA</span>
@@ -180,6 +180,28 @@
         </div>
     </footer>
     
+    <!-- VENTANA MODAL DE DESCARGA -->
+    <div id="downloadModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="download-modal-title" aria-describedby="download-modal-description" aria-hidden="true">
+        <div class="modal-content download-modal-content">
+            <div class="modal-header">
+                <h2 id="download-modal-title">Antes de instalar Novelero</h2>
+                <button class="modal-close" type="button" data-close-download-modal aria-label="Cerrar aviso">&times;</button>
+            </div>
+            <div class="modal-body" id="download-modal-description">
+                <ol>
+                    <li>Verifica que estás en el sitio oficial de Novelero</li>
+                    <li>Si decides continuar, selecciona <strong>Continuar y descargar</strong> para descargar el APK.</li>
+                    <li>Al abrir el archivo, Android o el navegador puede mostrar una advertencia por instalar fuera de Google Play. Una advertencia general no confirma que la app sea maliciosa.</li>
+                    <li>Aparecerá Play Protect indicando que la app podría ser dañina. Oprime continuar con la instalación de todos modos para instalar <strong>Novelero.</strong></li>
+                </ol>
+            </div>
+            <div class="download-modal-actions">
+                <button class="btn-download-cancel" type="button" data-close-download-modal>Cancelar</button>
+                <a class="btn-download-confirm" href="downloads/Novelero.apk" download>Continuar y descargar</a>
+            </div>
+        </div>
+    </div>
+
     <!-- VENTANA MODAL DMCA -->
 <div id="dmcaModal" class="modal-overlay">
     <div class="modal-content">

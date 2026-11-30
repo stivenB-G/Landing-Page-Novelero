@@ -71,7 +71,17 @@
             border-radius: 30px;
             text-decoration: none;
             font-size: 1rem;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+            animation: download-pulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes download-pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(162, 197, 255, 0);
+            }
+            50% {
+                box-shadow: 0 0 18px 3px rgba(162, 197, 255, 0.5);
+            }
         }
 
         .btn-download:hover {
@@ -138,6 +148,10 @@
 
         @media (prefers-reduced-motion: reduce) {
             .card-character {
+                animation: none;
+            }
+
+            .btn-download {
                 animation: none;
             }
         }
@@ -614,6 +628,83 @@ header {
 
 .btn-modal-close:hover {
     opacity: 0.9;
+}
+
+.download-modal-content .modal-body ol {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.download-modal-content .modal-body li {
+    padding-left: 0.3rem;
+}
+
+.download-modal-content .modal-body li::marker {
+    color: var(--accent-blue);
+    font-weight: 700;
+}
+
+.download-modal-content .modal-body strong {
+    color: var(--text-main);
+}
+
+.download-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-download-cancel,
+.btn-download-confirm {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 22px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-download-cancel {
+    color: var(--text-main);
+    background: transparent;
+    border: 1px solid var(--border-color);
+}
+
+.btn-download-confirm {
+    color: var(--bg-dark);
+    background: var(--accent-blue);
+    border: 1px solid var(--accent-blue);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-download-cancel:hover,
+.btn-download-confirm:hover {
+    opacity: 0.85;
+}
+
+.btn-download-confirm:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+    .download-modal-content {
+        padding: 22px 20px;
+    }
+
+    .download-modal-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
 }
 
 /* --- LIGHTBOX PARA CAPTURAS DE PANTALLA --- */
